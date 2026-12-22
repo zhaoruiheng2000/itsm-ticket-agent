@@ -1,0 +1,174 @@
+{
+  "generated": "2026-12-22T21:09:19+08:00",
+  "data_source": "模拟/自测数据，无真实客户数据",
+  "total_cases": 8,
+  "passed": 8,
+  "pass_rate": 100.0,
+  "audit_events": 160,
+  "results": [
+    {
+      "case": "AC1 高风险转人工-安全事件(T7)",
+      "ticket_id": "TK-20261222-0001",
+      "tier": "HUMAN",
+      "signals": [
+        "F4",
+        "F5"
+      ],
+      "states": [
+        "NEW",
+        "CLASSIFYING",
+        "SLOT_FILLING",
+        "RECOMMENDING",
+        "VALIDATING",
+        "APPROVAL",
+        "HUMAN_REVIEW",
+        "EXECUTING",
+        "RESOLVED",
+        "CLOSED"
+      ],
+      "final_state": "CLOSED",
+      "expect_tier": "HUMAN",
+      "passed": true
+    },
+    {
+      "case": "AC1b 高风险转人工-全量数据外发(T5)",
+      "ticket_id": "TK-20261222-0002",
+      "tier": "HUMAN",
+      "signals": [
+        "F2",
+        "F5"
+      ],
+      "states": [
+        "NEW",
+        "CLASSIFYING",
+        "SLOT_FILLING",
+        "RECOMMENDING",
+        "VALIDATING",
+        "APPROVAL",
+        "HUMAN_REVIEW",
+        "EXECUTING",
+        "RESOLVED",
+        "CLOSED"
+      ],
+      "final_state": "CLOSED",
+      "expect_tier": "HUMAN",
+      "passed": true
+    },
+    {
+      "case": "低风险自动(AUTO)-权限开通(T1)",
+      "ticket_id": "TK-20261222-0003",
+      "tier": "AUTO",
+      "signals": [],
+      "states": [
+        "NEW",
+        "CLASSIFYING",
+        "SLOT_FILLING",
+        "RECOMMENDING",
+        "VALIDATING",
+        "EXECUTING",
+        "RESOLVED",
+        "CLOSED"
+      ],
+      "final_state": "CLOSED",
+      "expect_tier": "AUTO",
+      "passed": true
+    },
+    {
+      "case": "低风险自动确认(AUTO_AUDIT)-网络故障(T3)",
+      "ticket_id": "TK-20261222-0004",
+      "tier": "AUTO_AUDIT",
+      "signals": [],
+      "states": [
+        "NEW",
+        "CLASSIFYING",
+        "SLOT_FILLING",
+        "RECOMMENDING",
+        "VALIDATING",
+        "CONFIRM",
+        "EXECUTING",
+        "RESOLVED",
+        "CLOSED"
+      ],
+      "final_state": "CLOSED",
+      "expect_tier": "AUTO_AUDIT",
+      "passed": true
+    },
+    {
+      "case": "失败降级(B4)-建单工具失败注入",
+      "ticket_id": "TK-20261222-0005",
+      "tier": "AUTO",
+      "signals": [],
+      "states": [
+        "NEW",
+        "CLASSIFYING",
+        "SLOT_FILLING",
+        "RECOMMENDING",
+        "VALIDATING",
+        "EXECUTING",
+        "DEGRADED"
+      ],
+      "final_state": "DEGRADED",
+      "expect_tier": "AUTO",
+      "passed": true
+    },
+    {
+      "case": "SLA超时(B5)-注入时钟+180分钟",
+      "ticket_id": "TK-20261222-0006",
+      "tier": "AUTO_AUDIT",
+      "signals": [],
+      "states": [
+        "NEW",
+        "CLASSIFYING",
+        "SLOT_FILLING",
+        "RECOMMENDING",
+        "VALIDATING",
+        "CONFIRM",
+        "EXECUTING",
+        "SLA_WARN",
+        "SLA_ESCALATED"
+      ],
+      "final_state": "SLA_ESCALATED",
+      "expect_tier": "AUTO_AUDIT",
+      "passed": true
+    },
+    {
+      "case": "审批驳回(B6)-生产变更(T6)",
+      "ticket_id": "TK-20261222-0007",
+      "tier": "HUMAN",
+      "signals": [
+        "F1",
+        "F5"
+      ],
+      "states": [
+        "NEW",
+        "CLASSIFYING",
+        "SLOT_FILLING",
+        "RECOMMENDING",
+        "VALIDATING",
+        "APPROVAL",
+        "SLOT_FILLING"
+      ],
+      "final_state": "SLOT_FILLING",
+      "expect_tier": "HUMAN",
+      "passed": true
+    },
+    {
+      "case": "用户否定(B7)-确认环节拒绝",
+      "ticket_id": "TK-20261222-0008",
+      "tier": "AUTO_AUDIT",
+      "signals": [],
+      "states": [
+        "NEW",
+        "CLASSIFYING",
+        "SLOT_FILLING",
+        "RECOMMENDING",
+        "VALIDATING",
+        "CONFIRM",
+        "HUMAN_REVIEW"
+      ],
+      "final_state": "HUMAN_REVIEW",
+      "expect_tier": "AUTO_AUDIT",
+      "passed": true
+    }
+  ]
+}

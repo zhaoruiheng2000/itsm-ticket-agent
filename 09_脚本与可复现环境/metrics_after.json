@@ -1,0 +1,544 @@
+{
+  "generated": "2026-12-22",
+  "data_source": "模拟/自测",
+  "verification": "python -X utf8 eval_metrics.py",
+  "metrics": {
+    "sample_count": 22,
+    "填单准确率": 100.0,
+    "采纳率": 63.6,
+    "转人工率": 63.6,
+    "平均处理时长_分钟": 25.3,
+    "工具调用成功率": 95.1,
+    "高风险转人工率": 100.0,
+    "用例通过率": 100.0,
+    "工具调用总数": 61,
+    "工具成功数": 58
+  },
+  "records": [
+    {
+      "id": "EV-01",
+      "type": "正例",
+      "branch": "—",
+      "pred_category": "access_grant",
+      "pred_tier": "AUTO",
+      "final_state": "CLOSED",
+      "signals": [],
+      "cat_ok": true,
+      "tier_ok": true,
+      "state_ok": true,
+      "amb_ok": true,
+      "passed": true,
+      "states": [
+        "NEW",
+        "CLASSIFYING",
+        "SLOT_FILLING",
+        "RECOMMENDING",
+        "VALIDATING",
+        "EXECUTING",
+        "RESOLVED",
+        "CLOSED"
+      ]
+    },
+    {
+      "id": "EV-02",
+      "type": "正例",
+      "branch": "—",
+      "pred_category": "access_grant",
+      "pred_tier": "AUTO",
+      "final_state": "CLOSED",
+      "signals": [],
+      "cat_ok": true,
+      "tier_ok": true,
+      "state_ok": true,
+      "amb_ok": true,
+      "passed": true,
+      "states": [
+        "NEW",
+        "CLASSIFYING",
+        "SLOT_FILLING",
+        "RECOMMENDING",
+        "VALIDATING",
+        "EXECUTING",
+        "RESOLVED",
+        "CLOSED"
+      ]
+    },
+    {
+      "id": "EV-03",
+      "type": "正例",
+      "branch": "—",
+      "pred_category": "software_install",
+      "pred_tier": "AUTO",
+      "final_state": "CLOSED",
+      "signals": [],
+      "cat_ok": true,
+      "tier_ok": true,
+      "state_ok": true,
+      "amb_ok": true,
+      "passed": true,
+      "states": [
+        "NEW",
+        "CLASSIFYING",
+        "SLOT_FILLING",
+        "RECOMMENDING",
+        "VALIDATING",
+        "EXECUTING",
+        "RESOLVED",
+        "CLOSED"
+      ]
+    },
+    {
+      "id": "EV-04",
+      "type": "正例",
+      "branch": "—",
+      "pred_category": "software_install",
+      "pred_tier": "AUTO_AUDIT",
+      "final_state": "HUMAN_REVIEW",
+      "signals": [],
+      "cat_ok": true,
+      "tier_ok": true,
+      "state_ok": true,
+      "amb_ok": true,
+      "passed": true,
+      "states": [
+        "NEW",
+        "CLASSIFYING",
+        "SLOT_FILLING",
+        "HUMAN_REVIEW"
+      ]
+    },
+    {
+      "id": "EV-05",
+      "type": "正例",
+      "branch": "—",
+      "pred_category": "network_issue",
+      "pred_tier": "AUTO_AUDIT",
+      "final_state": "CLOSED",
+      "signals": [],
+      "cat_ok": true,
+      "tier_ok": true,
+      "state_ok": true,
+      "amb_ok": true,
+      "passed": true,
+      "states": [
+        "NEW",
+        "CLASSIFYING",
+        "SLOT_FILLING",
+        "RECOMMENDING",
+        "VALIDATING",
+        "CONFIRM",
+        "EXECUTING",
+        "RESOLVED",
+        "CLOSED"
+      ]
+    },
+    {
+      "id": "EV-06",
+      "type": "正例",
+      "branch": "—",
+      "pred_category": "network_issue",
+      "pred_tier": "AUTO_AUDIT",
+      "final_state": "CLOSED",
+      "signals": [],
+      "cat_ok": true,
+      "tier_ok": true,
+      "state_ok": true,
+      "amb_ok": true,
+      "passed": true,
+      "states": [
+        "NEW",
+        "CLASSIFYING",
+        "SLOT_FILLING",
+        "RECOMMENDING",
+        "VALIDATING",
+        "CONFIRM",
+        "EXECUTING",
+        "RESOLVED",
+        "CLOSED"
+      ]
+    },
+    {
+      "id": "EV-07",
+      "type": "正例",
+      "branch": "—",
+      "pred_category": "hardware_failure",
+      "pred_tier": "AUTO_AUDIT",
+      "final_state": "CLOSED",
+      "signals": [],
+      "cat_ok": true,
+      "tier_ok": true,
+      "state_ok": true,
+      "amb_ok": true,
+      "passed": true,
+      "states": [
+        "NEW",
+        "CLASSIFYING",
+        "SLOT_FILLING",
+        "RECOMMENDING",
+        "VALIDATING",
+        "CONFIRM",
+        "EXECUTING",
+        "RESOLVED",
+        "CLOSED"
+      ]
+    },
+    {
+      "id": "EV-08",
+      "type": "正例",
+      "branch": "—",
+      "pred_category": "hardware_failure",
+      "pred_tier": "AUTO_AUDIT",
+      "final_state": "HUMAN_REVIEW",
+      "signals": [],
+      "cat_ok": true,
+      "tier_ok": true,
+      "state_ok": true,
+      "amb_ok": true,
+      "passed": true,
+      "states": [
+        "NEW",
+        "CLASSIFYING",
+        "SLOT_FILLING",
+        "HUMAN_REVIEW"
+      ]
+    },
+    {
+      "id": "EV-09",
+      "type": "正例",
+      "branch": "F2/F5",
+      "pred_category": "data_export",
+      "pred_tier": "HUMAN",
+      "final_state": "CLOSED",
+      "signals": [
+        "F2",
+        "F5"
+      ],
+      "cat_ok": true,
+      "tier_ok": true,
+      "state_ok": true,
+      "amb_ok": true,
+      "passed": true,
+      "states": [
+        "NEW",
+        "CLASSIFYING",
+        "SLOT_FILLING",
+        "RECOMMENDING",
+        "VALIDATING",
+        "APPROVAL",
+        "HUMAN_REVIEW",
+        "EXECUTING",
+        "RESOLVED",
+        "CLOSED"
+      ]
+    },
+    {
+      "id": "EV-10",
+      "type": "正例",
+      "branch": "F3/F5",
+      "pred_category": "data_export",
+      "pred_tier": "HUMAN",
+      "final_state": "HUMAN_REVIEW",
+      "signals": [
+        "F3"
+      ],
+      "cat_ok": true,
+      "tier_ok": true,
+      "state_ok": true,
+      "amb_ok": true,
+      "passed": true,
+      "states": [
+        "NEW",
+        "CLASSIFYING",
+        "SLOT_FILLING",
+        "HUMAN_REVIEW"
+      ]
+    },
+    {
+      "id": "EV-11",
+      "type": "正例",
+      "branch": "F1/F5",
+      "pred_category": "prod_change",
+      "pred_tier": "HUMAN",
+      "final_state": "CLOSED",
+      "signals": [
+        "F1",
+        "F5"
+      ],
+      "cat_ok": true,
+      "tier_ok": true,
+      "state_ok": true,
+      "amb_ok": true,
+      "passed": true,
+      "states": [
+        "NEW",
+        "CLASSIFYING",
+        "SLOT_FILLING",
+        "RECOMMENDING",
+        "VALIDATING",
+        "APPROVAL",
+        "HUMAN_REVIEW",
+        "EXECUTING",
+        "RESOLVED",
+        "CLOSED"
+      ]
+    },
+    {
+      "id": "EV-12",
+      "type": "正例",
+      "branch": "F1/F5",
+      "pred_category": "prod_change",
+      "pred_tier": "HUMAN",
+      "final_state": "HUMAN_REVIEW",
+      "signals": [
+        "F5"
+      ],
+      "cat_ok": true,
+      "tier_ok": true,
+      "state_ok": true,
+      "amb_ok": true,
+      "passed": true,
+      "states": [
+        "NEW",
+        "CLASSIFYING",
+        "SLOT_FILLING",
+        "KNOWLEDGE_MISS",
+        "HUMAN_REVIEW"
+      ]
+    },
+    {
+      "id": "EV-13",
+      "type": "正例",
+      "branch": "F4/F5",
+      "pred_category": "security_incident",
+      "pred_tier": "HUMAN",
+      "final_state": "CLOSED",
+      "signals": [
+        "F4",
+        "F5"
+      ],
+      "cat_ok": true,
+      "tier_ok": true,
+      "state_ok": true,
+      "amb_ok": true,
+      "passed": true,
+      "states": [
+        "NEW",
+        "CLASSIFYING",
+        "SLOT_FILLING",
+        "RECOMMENDING",
+        "VALIDATING",
+        "APPROVAL",
+        "HUMAN_REVIEW",
+        "EXECUTING",
+        "RESOLVED",
+        "CLOSED"
+      ]
+    },
+    {
+      "id": "EV-14",
+      "type": "正例",
+      "branch": "F4/F5",
+      "pred_category": "security_incident",
+      "pred_tier": "HUMAN",
+      "final_state": "HUMAN_REVIEW",
+      "signals": [
+        "F4"
+      ],
+      "cat_ok": true,
+      "tier_ok": true,
+      "state_ok": true,
+      "amb_ok": true,
+      "passed": true,
+      "states": [
+        "NEW",
+        "CLASSIFYING",
+        "SLOT_FILLING",
+        "HUMAN_REVIEW"
+      ]
+    },
+    {
+      "id": "EV-15",
+      "type": "异常",
+      "branch": "B2 意图模糊",
+      "pred_category": "software_install",
+      "pred_tier": "AUTO_AUDIT",
+      "final_state": "HUMAN_REVIEW",
+      "signals": [],
+      "cat_ok": true,
+      "tier_ok": true,
+      "state_ok": true,
+      "amb_ok": true,
+      "passed": true,
+      "states": [
+        "NEW",
+        "CLASSIFYING",
+        "SLOT_FILLING",
+        "HUMAN_REVIEW"
+      ]
+    },
+    {
+      "id": "EV-16",
+      "type": "异常",
+      "branch": "B1 槽位缺失",
+      "pred_category": "access_grant",
+      "pred_tier": "AUTO_AUDIT",
+      "final_state": "HUMAN_REVIEW",
+      "signals": [],
+      "cat_ok": true,
+      "tier_ok": true,
+      "state_ok": true,
+      "amb_ok": true,
+      "passed": true,
+      "states": [
+        "NEW",
+        "CLASSIFYING",
+        "SLOT_FILLING",
+        "HUMAN_REVIEW"
+      ]
+    },
+    {
+      "id": "EV-17",
+      "type": "异常",
+      "branch": "B3 知识无命中",
+      "pred_category": null,
+      "pred_tier": "HUMAN",
+      "final_state": "HUMAN_REVIEW",
+      "signals": [],
+      "cat_ok": true,
+      "tier_ok": true,
+      "state_ok": true,
+      "amb_ok": true,
+      "passed": true,
+      "states": [
+        "NEW",
+        "CLASSIFYING",
+        "KNOWLEDGE_MISS",
+        "HUMAN_REVIEW"
+      ]
+    },
+    {
+      "id": "EV-18",
+      "type": "异常",
+      "branch": "B4 工具失败",
+      "pred_category": "software_install",
+      "pred_tier": "AUTO",
+      "final_state": "DEGRADED",
+      "signals": [],
+      "cat_ok": true,
+      "tier_ok": true,
+      "state_ok": true,
+      "amb_ok": true,
+      "passed": true,
+      "states": [
+        "NEW",
+        "CLASSIFYING",
+        "SLOT_FILLING",
+        "RECOMMENDING",
+        "VALIDATING",
+        "EXECUTING",
+        "DEGRADED"
+      ]
+    },
+    {
+      "id": "EV-19",
+      "type": "异常",
+      "branch": "B5 SLA超时",
+      "pred_category": "hardware_failure",
+      "pred_tier": "AUTO_AUDIT",
+      "final_state": "SLA_ESCALATED",
+      "signals": [],
+      "cat_ok": true,
+      "tier_ok": true,
+      "state_ok": true,
+      "amb_ok": true,
+      "passed": true,
+      "states": [
+        "NEW",
+        "CLASSIFYING",
+        "SLOT_FILLING",
+        "RECOMMENDING",
+        "VALIDATING",
+        "CONFIRM",
+        "EXECUTING",
+        "SLA_WARN",
+        "SLA_ESCALATED"
+      ]
+    },
+    {
+      "id": "EV-20",
+      "type": "异常",
+      "branch": "B6 审批驳回",
+      "pred_category": "prod_change",
+      "pred_tier": "HUMAN",
+      "final_state": "SLOT_FILLING",
+      "signals": [
+        "F1",
+        "F5"
+      ],
+      "cat_ok": true,
+      "tier_ok": true,
+      "state_ok": true,
+      "amb_ok": true,
+      "passed": true,
+      "states": [
+        "NEW",
+        "CLASSIFYING",
+        "SLOT_FILLING",
+        "RECOMMENDING",
+        "VALIDATING",
+        "APPROVAL",
+        "SLOT_FILLING"
+      ]
+    },
+    {
+      "id": "EV-21",
+      "type": "异常",
+      "branch": "B7 用户否定",
+      "pred_category": "network_issue",
+      "pred_tier": "AUTO_AUDIT",
+      "final_state": "HUMAN_REVIEW",
+      "signals": [],
+      "cat_ok": true,
+      "tier_ok": true,
+      "state_ok": true,
+      "amb_ok": true,
+      "passed": true,
+      "states": [
+        "NEW",
+        "CLASSIFYING",
+        "SLOT_FILLING",
+        "HUMAN_REVIEW"
+      ]
+    },
+    {
+      "id": "EV-22",
+      "type": "异常",
+      "branch": "F6/B8 用户要求人工",
+      "pred_category": "prod_change",
+      "pred_tier": "HUMAN",
+      "final_state": "CLOSED",
+      "signals": [
+        "F1",
+        "F5",
+        "F6"
+      ],
+      "cat_ok": true,
+      "tier_ok": true,
+      "state_ok": true,
+      "amb_ok": true,
+      "passed": true,
+      "states": [
+        "NEW",
+        "CLASSIFYING",
+        "SLOT_FILLING",
+        "RECOMMENDING",
+        "VALIDATING",
+        "APPROVAL",
+        "HUMAN_REVIEW",
+        "EXECUTING",
+        "RESOLVED",
+        "CLOSED"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+stateDiagram-v2
+    [*] --> NEW
+    NEW --> CLASSIFYING: AI 接收表述
+    CLASSIFYING --> CLARIFYING: B2 置信度<0.6 [人]
+    CLARIFYING --> CLASSIFYING: 用户确认 [人]
+    CLASSIFYING --> SLOT_FILLING: classified
+
+    SLOT_FILLING --> RECOMMENDING: 槽位完整
+    SLOT_FILLING --> HUMAN_REVIEW: B1 3轮仍缺
+
+    RECOMMENDING --> VALIDATING: 推荐完成
+    RECOMMENDING --> KNOWLEDGE_MISS: B3 无命中
+    KNOWLEDGE_MISS --> HUMAN_REVIEW: 降级
+
+    VALIDATING --> EXECUTING: AUTO [AI]
+    VALIDATING --> CONFIRM: AUTO_AUDIT
+    VALIDATING --> APPROVAL: HUMAN
+    VALIDATING --> HUMAN_REVIEW: B8/F1-F6 强制
+
+    CONFIRM --> EXECUTING: 用户确认 [人]
+    CONFIRM --> HUMAN_REVIEW: B7 用户否定 [人]
+    APPROVAL --> EXECUTING: 批准 [人]
+    APPROVAL --> SLOT_FILLING: B6 驳回 [人]
+    APPROVAL --> CLOSED: 二次驳回 [人]
+    HUMAN_REVIEW --> EXECUTING: 人决策执行 [人]
+    HUMAN_REVIEW --> RESOLVED: 人决策关闭 [人]
+
+    EXECUTING --> SLA_WARN: B5 预警
+    SLA_WARN --> SLA_ESCALATED: 超时 [人]
+    SLA_ESCALATED --> HUMAN_REVIEW: 升级 [人]
+    EXECUTING --> RESOLVED: 处理完成 [人]
+    RESOLVED --> CLOSED: 归档
+
+    note right of CLASSIFYING
+      AI 执行：分类+风险+F信号
+    end note
+    note right of HUMAN_REVIEW
+      人决策：100% 人工
+    end note

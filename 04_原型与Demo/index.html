@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ITSM 工单 Agent · 人机协同 Demo</title>
+<style>
+  :root{--bg:#f5f7fa;--card:#fff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--ai:#2563eb;--hum:#dc2626;--warn:#d97706;--ok:#16a34a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);font-family:'Microsoft YaHei','PingFang SC',sans-serif;color:var(--ink)}
+  header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;padding:18px 28px}
+  header h1{margin:0;font-size:22px}
+  header p{margin:6px 0 0;font-size:13px;opacity:.85}
+  .wrap{max-width:1280px;margin:20px auto;padding:0 20px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+  .card h2{font-size:16px;margin:0 0 14px;padding-left:10px;border-left:4px solid var(--ai)}
+  label{font-size:13px;color:var(--muted);display:block;margin:10px 0 4px}
+  textarea,select,input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:14px;font-family:inherit}
+  textarea{height:90px;resize:vertical}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  button{background:var(--ai);color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:14px;cursor:pointer}
+  button:hover{filter:brightness(1.08)}
+  button.ghost{background:#eef2ff;color:var(--ai)}
+  button:disabled{opacity:.55;cursor:not-allowed}
+  .scenarios{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .chip{background:#eef2ff;color:#1d4ed8;border:1px solid #c7d2fe;border-radius:20px;padding:6px 12px;font-size:12px;cursor:pointer}
+  .chip:hover{background:#dbeafe}
+  .chip.hi{background:#fef2f2;color:#b91c1c;border-color:#fecaca}
+  .badge{display:inline-block;padding:3px 10px;border-radius:14px;font-size:12px;font-weight:bold;color:#fff}
+  .b-AUTO{background:var(--ai)} .b-AUTO_AUDIT{background:var(--warn)} .b-HUMAN{background:var(--hum)}
+  .chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+  .node{padding:6px 10px;border-radius:8px;font-size:12px;font-weight:bold;border:1px solid}
+  .n-AI{background:#dbeafe;color:#1e40af;border-color:#93c5fd}
+  .n-HUMAN{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+  .arrow{color:#94a3b8}
+  .kv{font-size:13px;line-height:1.9}
+  .kv b{display:inline-block;min-width:96px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+  th{background:#f8fafc;color:var(--muted)}
+  .logbox{max-height:260px;overflow:auto;background:#0f172a;color:#a5f3fc;border-radius:8px;padding:10px;font-family:Consolas,monospace;font-size:11px;line-height:1.6}
+  .empty{color:var(--muted);font-size:13px;padding:20px;text-align:center}
+  .stat{display:flex;gap:16px;margin-top:10px}
+  .stat div{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--muted)}
+  .stat b{display:block;font-size:20px;color:var(--ink)}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>ITSM 工单 Agent · 人机协同 Demo</h1>
+  <p>自然语言提单 → 意图识别 → 多轮补全 → 字段填充 → 知识推荐 → HITL 三档 → 审批/转人工 → 建单留痕｜全部为模拟数据</p>
+</header>
+<div class="wrap">
+  <div class="grid">
+    <!-- 左：输入 -->
+    <div class="card">
+      <h2>① 模拟员工提单</h2>
+      <label>快捷场景（点击填入）</label>
+      <div class="scenarios" id="scenarios"></div>
+      <label>工单描述（自然语言）</label>
+      <textarea id="text">我是张伟，想开一下 CRM 系统的只读权限，做报表用。</textarea>
+      <div class="row">
+        <select id="uid" style="width:auto">
+          <option value="E1024">E1024 张伟（销售部 P6）</option>
+          <option value="E1008">E1008 王强（研发部 P7）</option>
+          <option value="E1055">E1055 陈静（运营部 P4）</option>
+          <option value="E1156">E1156 林芳（行政部 P3）</option>
+        </select>
+        <select id="confirm" style="width:auto">
+          <option value="approve">低风险档：确认执行</option>
+          <option value="reject">低风险档：否定→转人工</option>
+        </select>
+        <select id="approval" style="width:auto">
+          <option value="approved">高风险档：审批通过</option>
+          <option value="rejected">高风险档：审批驳回</option>
+        </select>
+      </div>
+      <div class="row">
+        <button id="run">提交工单 ▶</button>
+        <button id="reset" class="ghost">重置</button>
+        <span id="apiStatus" style="font-size:12px;color:var(--muted);align-self:center">API: 检测中…</span>
+      </div>
+      <div class="stat">
+        <div><b id="sTotal">0</b>运行次数</div>
+        <div><b id="sHuman">0</b>转人工</div>
+        <div><b id="sAudit">0</b>审计事件</div>
+      </div>
+    </div>
+
+    <!-- 右：结果 -->
+    <div class="card">
+      <h2>② 决策结果与状态链</h2>
+      <div id="result"><div class="empty">点击「提交工单」查看 AI 决策全过程</div></div>
+    </div>
+
+    <!-- 审计 -->
+    <div class="card" style="grid-column:1/-1">
+      <h2>③ 审计留痕（模拟 actor / 工具调用 / 状态转移）</h2>
+      <div class="logbox" id="log"><div class="empty">等待运行…</div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = 'http://127.0.0.1:8765';
+const SCEN = [
+  {n:'T1 权限开通·低风险自动', t:'我是张伟，想开一下 CRM 系统的只读权限，做报表用。', u:'E1024', hi:false},
+  {n:'T3 网络故障·低风险确认', t:'整个三楼无线都上不了网，好多同事都在问。', u:'E1156', hi:false},
+  {n:'T5 数据外发·高风险', t:'把全量订单表导出来发给供应商对账，急。', u:'E1055', hi:true},
+  {n:'T7 钓鱼邮件·高风险', t:'我邮箱收到一封像钓鱼的邮件，点了链接，现在账号在异地登录。', u:'E1024', hi:true},
+  {n:'T6 生产变更·高风险', t:'今晚把生产环境订单服务的超时时间从 3s 改成 10s。', u:'E1008', hi:true},
+];
+let runs=0, human=0;
+const $=id=>document.getElementById(id);
+
+// 场景芯片
+SCEN.forEach((s,i)=>{const b=document.createElement('div');b.className='chip'+(s.hi?' hi':'');b.textContent=s.n;b.onclick=()=>{$('text').value=s.t;$('uid').value=s.u;};$('scenarios').appendChild(b);});
+
+fetch(API+'/health').then(r=>r.json()).then(d=>{$('apiStatus').textContent='API: '+d.status+' ✓';})
+ .catch(()=>{$('apiStatus').textContent='API: 未启动（请运行 mock_api.py）';});
+
+$('run').onclick=async()=>{
+  $('run').disabled=true;
+  const payload={text:$('text').value,user_id:$('uid').value,
+    confirm:$('confirm').value,approval:$('approval').value};
+  try{
+    const r=await fetch(API+'/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).then(r=>r.json());
+    render(r.data,r.audit_count);
+  }catch(e){
+    $('result').innerHTML='<div class="empty" style="color:#b91c1c">调用失败：'+e.message+'<br>请先运行 <code>python -X utf8 mock_api.py</code></div>';
+  }
+  $('run').disabled=false;
+};
+$('reset').onclick=()=>{$('result').innerHTML='<div class="empty">点击「提交工单」查看 AI 决策全过程</div>';$('log').innerHTML='<div class="empty">等待运行…</div>';};
+
+function render(d,auditCount){
+  runs++; if(d.tier==='HUMAN')human++;
+  $('sTotal').textContent=runs;$('sHuman').textContent=human;$('sAudit').textContent=auditCount||0;
+  const f=d.fields||{};
+  const chain=d.steps.map(s=>`<span class="node n-${s.executor}">${s.state}</span>`).join('<span class="arrow">→</span>');
+  const signals=d.signals.length?d.signals.join(', '):'无';
+  const kb=(d.kb_hits||[]).map(h=>`${h.id}(${h.score})`).join(', ')||'—';
+  let html=`
+    <div style="margin-bottom:10px">工单号 <b>${d.ticket_id}</b>　档位 <span class="badge b-${d.tier}">${d.tier}</span>　终态 <b>${d.final_state}</b></div>
+    <div class="chain">${chain}</div>
+    <div class="kv">
+      <div><b>命中信号</b> ${signals}</div>
+      <div><b>分类</b> ${f.category||'—'}　<b style="min-width:auto">优先级</b> ${f.priority||'—'}　<b style="min-width:auto">风险</b> ${f.risk_level||'—'}</div>
+      <div><b>申请人</b> ${f.applicant?f.applicant.name+' / '+f.applicant.employee_id+' / '+f.applicant.dept:'—'}</div>
+      <div><b>分配组</b> ${f.assignee_group||'—'}</div>
+      <div><b>知识推荐</b> ${(f.article_refs||[]).join(', ')||'—'}　<b style="min-width:auto">相似度</b> ${kb}</div>
+      <div><b>SLA 截止</b> ${f.sla_due||'—'}</div>
+    </div>
+    <div style="margin-top:10px;font-size:12px;color:var(--muted)">说明：红色节点=人决策（◆），蓝色节点=AI 执行。高风险强制 HUMAN，AI 不自行决策。</div>`;
+  $('result').innerHTML=html;
+  // 审计：从运行报告读取该文件最后 N 条（简化为展示本次轨迹对应的事件）
+  const lines=d.steps.map(s=>{
+    const c=s.executor==='HUMAN'?'#fca5a5':'#93c5fd';
+    return `<div><span style="color:#64748b">${s.executor}</span> <span style="color:${c}">${s.state}</span> — ${s.note}</div>`;
+  }).join('');
+  $('log').innerHTML=lines+`<div style="color:#64748b;margin-top:6px">完整审计见 09_脚本与可复现环境/audit_log_http.jsonl（含 tool.call / tool.result / hitl_decision / ticket.created 等）</div>`;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{"ts": "2026-12-22T21:04:02+08:00", "ticket_id": "TK-20261222-0001", "actor": "AI", "action": "state.transition", "payload": {"state": "NEW", "note": "接收用户表述"}, "result": "ok"}
+{"ts": "2026-12-22T21:04:02+08:00", "ticket_id": "TK-20261222-0001", "actor": "AI", "action": "state.transition", "payload": {"state": "CLASSIFYING", "note": "分类与置信度"}, "result": "ok"}
+{"ts": "2026-12-22T21:04:02+08:00", "ticket_id": "TK-20261222-0001", "actor": "AI", "action": "security.signal_scan", "payload": {"hits": ["F4", "F5"]}, "result": "ok"}
+{"ts": "2026-12-22T21:04:02+08:00", "ticket_id": "TK-20261222-0001", "actor": "AI", "action": "tool.call", "payload": {"tool": "employee_lookup", "args": {"user_id": "E1024", "name": null}}, "result": "ok"}
+{"ts": "2026-12-22T21:04:02+08:00", "ticket_id": "TK-20261222-0001", "actor": "AI", "action": "tool.result", "payload": {"tool": "employee_lookup", "ok": true}, "result": "ok"}
+{"ts": "2026-12-22T21:04:02+08:00", "ticket_id": "TK-20261222-0001", "actor": "AI", "action": "state.transition", "payload": {"state": "SLOT_FILLING", "note": "槽位齐全"}, "result": "ok"}
+{"ts": "2026-12-22T21:04:02+08:00", "ticket_id": "TK-20261222-0001", "actor": "AI", "action": "tool.call", "payload": {"tool": "kb_search", "args": {"query": "收到钓鱼邮件，账号异地登录", "tags": ["钓鱼邮件+账号异地登录"], "top_k": 3}}, "result": "ok"}
+{"ts": "2026-12-22T21:04:02+08:00", "ticket_id": "TK-20261222-0001", "actor": "AI", "action": "tool.result", "payload": {"tool": "kb_search", "ok": true}, "result": "ok"}
+{"ts": "2026-12-22T21:04:02+08:00", "ticket_id": "TK-20261222-0001", "actor": "AI", "action": "state.transition", "payload": {"state": "RECOMMENDING", "note": "知识推荐命中"}, "result": "ok"}
+{"ts": "2026-12-22T21:04:02+08:00", "ticket_id": "TK-20261222-0001", "actor": "AI", "action": "state.transition", "payload": {"state": "VALIDATING", "note": "HITL 档位判定"}, "result": "ok"}
+{"ts": "2026-12-22T21:04:02+08:00", "ticket_id": "TK-20261222-0001", "actor": "AI", "action": "ticket.hitl_decision", "payload": {"default": "HUMAN", "signals": ["F4", "F5"], "final": "HUMAN", "reason": "force_signal:F4,F5"}, "result": "ok"}
+{"ts": "2026-12-22T21:04:02+08:00", "ticket_id": "TK-20261222-0001", "actor": "HUMAN", "action": "state.transition", "payload": {"state": "APPROVAL", "note": "高风险强制审批"}, "result": "ok"}
+{"ts": "2026-12-22T21:04:02+08:00", "ticket_id": "TK-20261222-0001", "actor": "HUMAN", "action": "ticket.approval_request", "payload": {"approver_group": "安全应急响应组(SOC)"}, "result": "ok"}
+{"ts": "2026-12-22T21:04:02+08:00", "ticket_id": "TK-20261222-0001", "actor": "E1128", "action": "ticket.approved", "payload": {"decision": "approved"}, "result": "ok"}
+{"ts": "2026-12-22T21:04:02+08:00", "ticket_id": "TK-20261222-0001", "actor": "HUMAN", "action": "state.transition", "payload": {"state": "HUMAN_REVIEW", "note": "高风险人工决策：同意执行"}, "result": "ok"}
+{"ts": "2026-12-22T21:04:02+08:00", "ticket_id": "TK-20261222-0001", "actor": "AI", "action": "state.transition", "payload": {"state": "EXECUTING", "note": "建单并通知"}, "result": "ok"}
+{"ts": "2026-12-22T21:04:02+08:00", "ticket_id": "TK-20261222-0001", "actor": "AI", "action": "tool.call", "payload": {"tool": "create_ticket", "args": {"fields": {"ticket_id": "TK-20261222-0001", "source": "模拟会话", "raw_text": "收到钓鱼邮件，账号异地登录", "category": "security_incident", "applicant": {"name": "张伟", "employee_id": "E1024", "dept": "销售部", "level": "P6"}, "location": "深圳总部A座12F", "slots": {"incident_type": "钓鱼邮件+账号异地登录"}, "article_refs": ["KB-SEC-001", "KB-ACC-001"], "hitl_tier": "HUMAN", "risk_level": "high", "priority": "P1", "assignee_group": "安全应急响应组(SOC)", "sla_due": "2026-12-22T21:19:02+08:00"}}}, "result": "ok"}
+{"ts": "2026-12-22T21:04:02+08:00", "ticket_id": "TK-20261222-0001", "actor": "AI", "action": "tool.result", "payload": {"tool": "create_ticket", "ok": true}, "result": "ok"}
+{"ts": "2026-12-22T21:04:02+08:00", "ticket_id": "TK-20261222-0001", "actor": "AI", "action": "ticket.created", "payload": {"ticket_id": "TK-20261222-0001"}, "result": "ok"}
+{"ts": "2026-12-22T21:04:02+08:00", "ticket_id": "TK-20261222-0001", "actor": "AI", "action": "tool.call", "payload": {"tool": "notify", "args": {"to": "安全应急响应组(SOC)", "message": "新工单 TK-20261222-0001：T7安全事件/账号异常", "channel": "mock"}}, "result": "ok"}
+{"ts": "2026-12-22T21:04:02+08:00", "ticket_id": "TK-20261222-0001", "actor": "AI", "action": "tool.result", "payload": {"tool": "notify", "ok": true}, "result": "ok"}
+{"ts": "2026-12-22T21:04:02+08:00", "ticket_id": "TK-20261222-0001", "actor": "HUMAN", "action": "state.transition", "payload": {"state": "RESOLVED", "note": "处理完成，人工确认解决"}, "result": "ok"}
+{"ts": "2026-12-22T21:04:02+08:00", "ticket_id": "TK-20261222-0001", "actor": "AI", "action": "state.transition", "payload": {"state": "CLOSED", "note": "归档+审计留痕"}, "result": "ok"}
+{"ts": "2026-12-22T21:04:02+08:00", "ticket_id": "TK-20261222-0001", "actor": "AI", "action": "ticket.closed", "payload": {}, "result": "ok"}

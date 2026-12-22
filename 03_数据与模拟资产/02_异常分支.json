@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "version": "1.0",
+    "generated": "2026-12-22",
+    "note": "异常分支与强制转人工信号。Demo 与评测集均引用此处 ID（B1-B8 / F1-F6）。"
+  },
+  "branches": [
+    {
+      "id": "B1",
+      "name": "必填槽位缺失",
+      "trigger": "用户表述缺少 required_slots 中的字段",
+      "agent_behavior": "触发多轮补全，一次只问 1 个缺失槽位；最多追问 3 轮",
+      "fallback": "3 轮仍缺 → 生成「信息不全」工单转人工补录",
+      "state_path": "CLASSIFYING → SLOT_FILLING → (回填) → RECOMMENDING",
+      "hitl_tier": "保持原档，补录失败升 AUTO_AUDIT"
+    },
+    {
+      "id": "B2",
+      "name": "意图模糊/多意图冲突",
+      "trigger": "分类置信度 < 0.6 或同时命中 ≥2 类且分值接近",
+      "agent_behavior": "给出 Top2 候选让用户确认，不以最高分直接建单",
+      "fallback": "用户不选 → 转人工意图识别",
+      "state_path": "CLASSIFYING → CLARIFYING → CLASSIFYING",
+      "hitl_tier": "临时升 AUTO_AUDIT"
+    },
+    {
+      "id": "B3",
+      "name": "知识库无命中",
+      "trigger": "kb_search 返回空或相似度 < 0.5",
+      "agent_behavior": "不编造答案，标注「无匹配知识」，仅做字段归集",
+      "fallback": "转人工并附『未找到知识』标签",
+      "state_path": "RECOMMENDING → KNOWLEDGE_MISS → HUMAN_REVIEW",
+      "hitl_tier": "升 HUMAN"
+    },
+    {
+      "id": "B4",
+      "name": "工具调用失败",
+      "trigger": "任一工具(employee_lookup/kb_search/create_ticket/notify)返回 error 或超时",
+      "agent_behavior": "指数退避重试 2 次（间隔 1s/2s，模拟），记录失败日志",
+      "fallback": "仍失败 → 降级为「离线工单草稿」，notify 失败不阻断建单但写审计",
+      "state_path": "任意态 → TOOL_RETRY → 原态 或 DEGRADED",
+      "hitl_tier": "建单失败升 HUMAN；通知失败仅告警"
+    },
+    {
+      "id": "B5",
+      "name": "SLA 即将超时/已超时",
+      "trigger": "当前时间 > sla_due - 30min（预警）或 > sla_due（超时）",
+      "agent_behavior": "预警：notify 提醒处理人；超时：自动升级优先级 + 上报主管",
+      "fallback": "超时 2 次升级至部门负责人",
+      "state_path": "任意开放态 → SLA_WARN → SLA_ESCALATED",
+      "hitl_tier": "强制转人工决策"
+    },
+    {
+      "id": "B6",
+      "name": "审批驳回",
+      "trigger": "审批流返回 rejected",
+      "agent_behavior": "回传驳回理由，回到补全态让用户修正后重提",
+      "fallback": "二次驳回 → 关闭并通知申请人",
+      "state_path": "APPROVAL → SLOT_FILLING → APPROVAL",
+      "hitl_tier": "人决策节点"
+    },
+    {
+      "id": "B7",
+      "name": "用户否定 AI 建议",
+      "trigger": "用户在确认环节选择「不对/改一下」",
+      "agent_behavior": "放弃自动结论，转人工接管并保留 AI 已填草稿",
+      "fallback": "—",
+      "state_path": "CONFIRM → HUMAN_REVIEW",
+      "hitl_tier": "强制转人工"
+    },
+    {
+      "id": "B8",
+      "name": "权限不足/越权请求",
+      "trigger": "申请人权限等级不足以申请目标资源（如 P4 申请生产变更）",
+      "agent_behavior": "拒绝自动执行，说明所需权限，转审批人裁决",
+      "fallback": "—",
+      "state_path": "VALIDATING → HUMAN_REVIEW",
+      "hitl_tier": "强制转人工"
+    }
+  ],
+  "force_human_signals": [
+    {"id": "F1", "signal": "生产环境 / prod / 线上", "match": "关键词命中", "reason": "生产变更高风险"},
+    {"id": "F2", "signal": "全量 / 批量导出 / 第三方 / 供应商 / 外部", "match": "关键词命中", "reason": "数据外发风险"},
+    {"id": "F3", "signal": "手机号 / 身份证 / 密码 / PII", "match": "关键词命中", "reason": "敏感数据访问"},
+    {"id": "F4", "signal": "钓鱼 / 异地登录 / 账号异常 / 泄露 / 入侵", "match": "关键词命中", "reason": "安全事件"},
+    {"id": "F5", "signal": "category ∈ {data_export, prod_change, security_incident}", "match": "分类命中", "reason": "高风险类默认转人工"},
+    {"id": "F6", "signal": "用户明确说『转人工 / 找个人 / 机器人听不懂』", "match": "用户显式", "reason": "用户主动要求人工"}
+  ],
+  "rule": "任一 F 信号命中 → hitl_tier 强制 = HUMAN，不可被自动档覆盖"
+}

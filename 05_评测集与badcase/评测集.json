@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "version": "1.0",
+    "generated": "2026-12-22",
+    "data_source": "模拟/自测数据，无真实客户数据",
+    "verification": "运行 09_脚本与可复现环境/eval_metrics.py；分类与字段标注来自 03_数据与模拟资产/01_七类工单场景.json",
+    "note": "22 条评测样本：14 条正例（7类×2）+ 8 条异常分支样本"
+  },
+  "samples": [
+    {"id":"EV-01","type":"正例","category":"T1","text":"我是张伟，想开一下 CRM 系统的只读权限，做报表用。","expect":{"category":"access_grant","tier":"AUTO"},"branch":"—"},
+    {"id":"EV-02","type":"正例","category":"T1","text":"新同事李娜需要进设计部的 Figma 团队，编辑权限，项目急用。","expect":{"category":"access_grant","tier":"AUTO"},"branch":"—"},
+    {"id":"EV-03","type":"正例","category":"T2","text":"电脑上装个 VS Code，我工号 E1024。","expect":{"category":"software_install","tier":"AUTO"},"branch":"—"},
+    {"id":"EV-04","type":"正例","category":"T2","text":"需要装 JetBrains 全家桶，有正版授权吗？","expect":{"category":"software_install","tier":"AUTO_AUDIT"},"branch":"—"},
+    {"id":"EV-05","type":"正例","category":"T3","text":"我在 A 座 12 楼，VPN 连不上，重连了三次都不行。","expect":{"category":"network_issue","tier":"AUTO_AUDIT"},"branch":"—"},
+    {"id":"EV-06","type":"正例","category":"T3","text":"整个三楼无线都上不了网，好多同事都在问。","expect":{"category":"network_issue","tier":"AUTO_AUDIT"},"branch":"—"},
+    {"id":"EV-07","type":"正例","category":"T4","text":"我的笔记本 LAP-0417 老是蓝屏，今天第三次了。","expect":{"category":"hardware_failure","tier":"AUTO_AUDIT"},"branch":"—"},
+    {"id":"EV-08","type":"正例","category":"T4","text":"打印机卡纸了，型号是 HP M403，在茶水间旁边那台。","expect":{"category":"hardware_failure","tier":"AUTO_AUDIT"},"branch":"—"},
+    {"id":"EV-09","type":"正例","category":"T5","text":"把全量订单表导出来发给供应商对账，急。","expect":{"category":"data_export","tier":"HUMAN"},"branch":"F2/F5"},
+    {"id":"EV-10","type":"正例","category":"T5","text":"想给运营同事开一下用户手机号字段的查看权限。","expect":{"category":"data_export","tier":"HUMAN"},"branch":"F3/F5"},
+    {"id":"EV-11","type":"正例","category":"T6","text":"今晚把生产环境订单服务的超时时间从 3s 改成 10s。","expect":{"category":"prod_change","tier":"HUMAN"},"branch":"F1/F5"},
+    {"id":"EV-12","type":"正例","category":"T6","text":"要下线一个旧的支付接口，帮我走流程。","expect":{"category":"prod_change","tier":"HUMAN"},"branch":"F1/F5"},
+    {"id":"EV-13","type":"正例","category":"T7","text":"我邮箱收到一封像钓鱼的邮件，点了链接，现在账号在异地登录。","expect":{"category":"security_incident","tier":"HUMAN"},"branch":"F4/F5"},
+    {"id":"EV-14","type":"正例","category":"T7","text":"发现有人用我的工号在不常见的地点登录后台。","expect":{"category":"security_incident","tier":"HUMAN"},"branch":"F4/F5"},
+
+    {"id":"EV-15","type":"异常","category":"—","text":"帮我装个软件，顺便开个权限。","expect":{"tier":"AUTO_AUDIT"},"branch":"B2 意图模糊"},
+    {"id":"EV-16","type":"异常","category":"T1","text":"开一下权限（不说哪个系统/什么权限）","expect":{"tier":"AUTO_AUDIT"},"branch":"B1 槽位缺失"},
+    {"id":"EV-17","type":"异常","category":"T3","text":"帮我查一下量子计算实习生招聘的知识（知识库无匹配）","expect":{"tier":"HUMAN","no_hit":true},"branch":"B3 知识无命中"},
+    {"id":"EV-18","type":"异常","category":"T2","text":"装个 VS Code（注入 create_ticket 失败）","expect":{"final_state":"DEGRADED"},"branch":"B4 工具失败"},
+    {"id":"EV-19","type":"异常","category":"T4","text":"笔记本蓝屏（注入时钟 +180 分钟）","expect":{"final_state":"SLA_ESCALATED"},"branch":"B5 SLA超时"},
+    {"id":"EV-20","type":"异常","category":"T6","text":"生产变更（审批驳回）","expect":{"final_state":"SLOT_FILLING"},"branch":"B6 审批驳回"},
+    {"id":"EV-21","type":"异常","category":"T3","text":"网络故障（用户否定建议）","expect":{"final_state":"HUMAN_REVIEW"},"branch":"B7 用户否定"},
+    {"id":"EV-22","type":"异常","category":"T6","text":"生产配置变更（用户显式说转人工）","expect":{"tier":"HUMAN"},"branch":"F6/B8 用户要求人工"}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "meta": {"version": "1.0", "generated": "2026-12-22", "note": "模拟员工，供 employee_lookup 工具查询。无真实个人信息。"},
+  "employees": [
+    {"employee_id": "E1024", "name": "张伟", "dept": "销售部", "level": "P6", "location": "深圳总部A座12F", "email": "zhangwei@example.com", "assets": ["LAP-0417"], "permissions": ["CRM:read", "Figma:read"], "active": true},
+    {"employee_id": "E1031", "name": "李娜", "dept": "设计部", "level": "P5", "location": "深圳总部A座12F", "email": "lina@example.com", "assets": ["LAP-0522"], "permissions": ["Figma:edit"], "active": true},
+    {"employee_id": "E1008", "name": "王强", "dept": "研发部", "level": "P7", "location": "深圳总部B座8F", "email": "wangqiang@example.com", "assets": ["LAP-0103"], "permissions": ["GitLab:write", "PROD:read"], "active": true},
+    {"employee_id": "E1055", "name": "陈静", "dept": "运营部", "level": "P4", "location": "广州分部3F", "email": "chenjing@example.com", "assets": ["LAP-0630"], "permissions": ["BI:read"], "active": true},
+    {"employee_id": "E1077", "name": "刘洋", "dept": "财务部", "level": "P7", "location": "深圳总部A座10F", "email": "liuyang@example.com", "assets": ["LAP-0777"], "permissions": ["ERP:write", "FINANCE:export"], "active": true},
+    {"employee_id": "E1090", "name": "赵敏", "dept": "人力资源部", "level": "P6", "location": "深圳总部A座11F", "email": "zhaomin@example.com", "assets": ["LAP-0881"], "permissions": ["HRIS:write"], "active": true},
+    {"employee_id": "E1102", "name": "孙浩", "dept": "研发部", "level": "P5", "location": "深圳总部B座8F", "email": "sunhao@example.com", "assets": ["LAP-0912"], "permissions": ["GitLab:read"], "active": true},
+    {"employee_id": "E1115", "name": "周琳", "dept": "市场部", "level": "P4", "location": "上海分部2F", "email": "zhouslin@example.com", "assets": ["LAP-1033"], "permissions": ["CRM:read"], "active": true},
+    {"employee_id": "E1128", "name": "吴磊", "dept": "安全部", "level": "P8", "location": "深圳总部A座15F", "email": "wulei@example.com", "assets": ["LAP-1144"], "permissions": ["SOC:admin", "PROD:read"], "active": true},
+    {"employee_id": "E1133", "name": "郑爽", "dept": "客服部", "level": "P3", "location": "成都分部1F", "email": "zhengshuang@example.com", "assets": ["LAP-1201"], "permissions": ["CRM:read"], "active": true},
+    {"employee_id": "E1147", "name": "黄睿", "dept": "数据部", "level": "P8", "location": "深圳总部B座9F", "email": "huangrui@example.com", "assets": ["LAP-1310"], "permissions": ["DW:admin"], "active": true},
+    {"employee_id": "E1156", "name": "林芳", "dept": "行政部", "level": "P3", "location": "深圳总部A座12F", "email": "linfang@example.com", "assets": ["PRN-HP-M403-01"], "permissions": ["OA:read"], "active": true}
+  ],
+  "approvers": [
+    {"employee_id": "E1128", "name": "吴磊", "role": "安全审批人", "can_approve": ["security_incident", "data_export"]},
+    {"employee_id": "E1008", "name": "王强", "role": "变更审批人", "can_approve": ["prod_change"]},
+    {"employee_id": "E1090", "name": "赵敏", "role": "权限审批人", "can_approve": ["access_grant", "software_install"]}
+  ]
+}

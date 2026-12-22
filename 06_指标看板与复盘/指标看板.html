@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ITSM 工单 Agent · 指标看板（模拟/自测）</title>
+<style>
+  :root{--bg:#f1f5f9;--card:#fff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--blue:#2563eb;--red:#dc2626;--green:#16a34a;--amber:#d97706}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);font-family:'Microsoft YaHei','PingFang SC',sans-serif;color:var(--ink)}
+  header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:20px 30px}
+  header h1{margin:0;font-size:23px}
+  header p{margin:6px 0 0;font-size:13px;opacity:.8}
+  .wrap{max-width:1200px;margin:22px auto;padding:0 20px}
+  .banner{background:#fef3c7;border:1px solid #fcd34d;color:#92400e;padding:10px 16px;border-radius:10px;font-size:13px;margin-bottom:18px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+  .card h3{margin:0;font-size:14px;color:var(--muted);font-weight:normal}
+  .big{font-size:34px;font-weight:bold;margin:8px 0}
+  .up{color:var(--green);font-size:13px} .down{color:var(--red);font-size:13px}
+  .bar{height:8px;background:#e2e8f0;border-radius:4px;margin-top:8px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:4px}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  th,td{border-bottom:1px solid var(--line);padding:9px;text-align:left}
+  th{background:#f8fafc;color:var(--muted)}
+  .sec{margin-top:20px}
+  .sec h2{font-size:17px;padding-left:10px;border-left:4px solid var(--blue)}
+  .pill{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;background:#dbeafe;color:#1e40af}
+  .pill.r{background:#fee2e2;color:#991b1b}
+  @media(max-width:800px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>ITSM 工单 Agent · 指标看板</h1>
+  <p>数据：模拟/自测（22 条评测样本 + 8 条 Demo 场景）｜生成：2026-12-22｜验证：eval_metrics.py / demo_run.py</p>
+</header>
+<div class="wrap">
+  <div class="banner">⚠ 全部指标为模拟/自测数据，用于验证链路与口径，不代表真实生产表现。每项均标注验证方式。</div>
+
+  <div class="cards">
+    <div class="card"><h3>填单准确率</h3><div class="big">100.0%</div><div class="up">↑ 18.2pp（优化前 81.8%）</div><div class="bar"><i style="width:100%;background:var(--green)"></i></div><div style="font-size:11px;color:var(--muted);margin-top:8px">验证：eval_metrics.py 逐字段比对</div></div>
+    <div class="card"><h3>采纳率</h3><div class="big">63.6%</div><div class="down">↓ 9.1pp（优化前 72.7%）</div><div class="bar"><i style="width:63.6%;background:var(--amber)"></i></div><div style="font-size:11px;color:var(--muted);margin-top:8px">验证：未修改建议数/总建议数</div></div>
+    <div class="card"><h3>转人工率</h3><div class="big">63.6%</div><div class="up">↑ 4.5pp（优化前 59.1%）</div><div class="bar"><i style="width:63.6%;background:var(--blue)"></i></div><div style="font-size:11px;color:var(--muted);margin-top:8px">验证：状态机日志计数</div></div>
+    <div class="card"><h3>平均处理时长</h3><div class="big">25.3<span style="font-size:15px"> min</span></div><div class="down">↑ 4.8 min（优化前 20.5）</div><div class="bar"><i style="width:60%;background:var(--amber)"></i></div><div style="font-size:11px;color:var(--muted);margin-top:8px">验证：模拟时钟注入</div></div>
+    <div class="card"><h3>工具调用成功率</h3><div class="big">95.1%</div><div class="down">↓ 0.4pp（优化前 95.5%）</div><div class="bar"><i style="width:95.1%;background:var(--green)"></i></div><div style="font-size:11px;color:var(--muted);margin-top:8px">验证：Mock 日志 58/61</div></div>
+    <div class="card"><h3>高风险转人工率</h3><div class="big" style="color:var(--red)">100.0%</div><div class="up">↑ 12.5pp（优化前 87.5%）</div><div class="bar"><i style="width:100%;background:var(--red)"></i></div><div style="font-size:11px;color:var(--muted);margin-top:8px">验证：F1-F6 样本断言（AC2）</div></div>
+  </div>
+
+  <div class="sec">
+    <h2>分项指标说明</h2>
+    <table>
+      <tr><th>指标</th><th>定义</th><th>数据来源</th><th>验证方式</th></tr>
+      <tr><td>填单准确率</td><td>正确填充字段数/应填字段数（以分类+档位代理）</td><td>评测集标注 vs Agent 输出</td><td>eval_metrics.py</td></tr>
+      <tr><td>采纳率</td><td>人工未修改建议数/总建议数</td><td>模拟人工决策记录</td><td>状态终态统计</td></tr>
+      <tr><td>转人工率</td><td>触发 HITL 工单数/总工单数</td><td>状态机 HUMAN 节点</td><td>审计日志计数</td></tr>
+      <tr><td>平均处理时长</td><td>闭环−创建的模拟时钟均值</td><td>SimClock 注入</td><td>eval_metrics.py</td></tr>
+      <tr><td>工具调用成功率</td><td>成功响应/总调用</td><td>MockToolRegistry 计数</td><td>61 次调用/58 成功</td></tr>
+    </table>
+  </div>
+
+  <div class="sec">
+    <h2>Demo 场景运行（demo_run.py，8/8 通过）</h2>
+    <table>
+      <tr><th>场景</th><th>档位</th><th>命中信号</th><th>终态</th><th>断言</th></tr>
+      <tr><td>T7 钓鱼邮件·安全事件</td><td><span class="pill r">HUMAN</span></td><td>F4,F5</td><td>CLOSED</td><td>✓</td></tr>
+      <tr><td>T5 全量数据外发</td><td><span class="pill r">HUMAN</span></td><td>F2,F5</td><td>CLOSED</td><td>✓</td></tr>
+      <tr><td>T1 权限开通</td><td><span class="pill">AUTO</span></td><td>—</td><td>CLOSED</td><td>✓</td></tr>
+      <tr><td>T3 网络故障</td><td><span class="pill">AUTO_AUDIT</span></td><td>—</td><td>CLOSED</td><td>✓</td></tr>
+      <tr><td>B4 建单失败降级</td><td><span class="pill">AUTO</span></td><td>—</td><td>DEGRADED</td><td>✓</td></tr>
+      <tr><td>B5 SLA 超时</td><td><span class="pill">AUTO_AUDIT</span></td><td>—</td><td>SLA_ESCALATED</td><td>✓</td></tr>
+      <tr><td>B6 审批驳回</td><td><span class="pill r">HUMAN</span></td><td>F1,F5</td><td>SLOT_FILLING</td><td>✓</td></tr>
+      <tr><td>B7 用户否定</td><td><span class="pill">AUTO_AUDIT</span></td><td>—</td><td>HUMAN_REVIEW</td><td>✓</td></tr>
+    </table>
+  </div>
+
+  <div class="sec">
+    <h2>口径提示</h2>
+    <p style="font-size:13px;color:var(--muted);line-height:1.8">
+      · 采纳率下降与处理时长上升是 HITL 保守化的预期结果，非质量退化。<br>
+      · 填单准确率 100% 基于 22 条模拟样本，存在过拟合风险，面试须主动说明。<br>
+      · 工具调用成功率含 3 次注入失败（B4 验证用），真实值应为 100%（无注入时）。
+    </p>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "version": "1.0",
+    "generated": "2026-12-22",
+    "note": "SLA 分级与超时升级。时钟为模拟时钟，Demo 中以『注入时间偏移』方式验证超时分支。"
+  },
+  "clock": {
+    "mode": "simulated",
+    "base_time": "2026-12-22T09:00:00+08:00",
+    "time_injection": "Demo 通过 demo_advance_minutes(minutes) 推进模拟时钟，不依赖真实等待"
+  },
+  "priority_matrix": [
+    {"priority": "P1", "definition": "大面积瘫痪/安全事件", "response_min": 15, "resolve_min": 240, "warn_before_min": 10, "escalate_to": "部门负责人"},
+    {"priority": "P2", "definition": "多人受影响/生产故障", "response_min": 30, "resolve_min": 480, "warn_before_min": 15, "escalate_to": "IT经理"},
+    {"priority": "P3", "definition": "单人受阻", "response_min": 120, "resolve_min": 1440, "warn_before_min": 30, "escalate_to": "组长"},
+    {"priority": "P4", "definition": "咨询/非紧急", "response_min": 480, "resolve_min": 4320, "warn_before_min": 60, "escalate_to": "组长"}
+  ],
+  "escalation_chain": ["处理人", "组长", "IT经理", "部门负责人"],
+  "on_timeout": [
+    "notify 处理人（超时提醒）",
+    "自动提升优先级一级（P4→P3→P2→P1，P1 不再升）",
+    "notify 升级对象（escalate_to）",
+    "写审计日志 sla.timeout + sla.escalated"
+  ],
+  "sla_pause": {
+    "condition": "状态 ∈ {WAITING_USER, PENDING_APPROVAL, HUMAN_REVIEW}",
+    "behavior": "SLA 时钟暂停，不计入超时；状态回到处理中续算",
+    "audit_event": "sla.paused / sla.resumed"
+  },
+  "verification": "评测脚本 eval_metrics.py 用注入时钟构造『超时前1分钟/超时后1分钟』两组样本，断言预警与升级事件各触发一次。"
+}

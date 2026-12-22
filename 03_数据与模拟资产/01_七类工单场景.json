@@ -1,0 +1,191 @@
+{
+  "meta": {
+    "version": "1.0",
+    "generated": "2026-12-22",
+    "note": "全部为模拟数据。7类工单，每类含2条样例用户表述与期望槽位。"
+  },
+  "categories": [
+    {
+      "id": "T1",
+      "code": "access_grant",
+      "name": "账号权限开通",
+      "default_risk": "low",
+      "hitl_tier": "AUTO",
+      "required_slots": ["applicant", "system_name", "permission_level", "reason"],
+      "auto_fill_rules": {
+        "applicant": "从 employee_lookup 工具按 user_id 拉取",
+        "assignee_group": "固定映射 IT服务台-账号组",
+        "priority": "默认 P3，reason 含「紧急/客户/上线」升级 P2",
+        "article_refs": "kb_search(system_name + 权限)"
+      },
+      "samples": [
+        {
+          "id": "T1-S1",
+          "utterance": "我是张伟，想开一下 CRM 系统的只读权限，做报表用。",
+          "expect": {"category": "access_grant", "system_name": "CRM", "permission_level": "只读", "reason": "做报表", "risk_level": "low", "hitl_tier": "AUTO"}
+        },
+        {
+          "id": "T1-S2",
+          "utterance": "新同事李娜需要进设计部的 Figma 团队，编辑权限，项目急用。",
+          "expect": {"category": "access_grant", "system_name": "Figma", "permission_level": "编辑", "assignee": "李娜", "reason": "项目急用", "risk_level": "low", "hitl_tier": "AUTO"}
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "code": "software_install",
+      "name": "软件安装申请",
+      "default_risk": "low",
+      "hitl_tier": "AUTO",
+      "required_slots": ["applicant", "software_name", "license_type"],
+      "auto_fill_rules": {
+        "applicant": "employee_lookup",
+        "assignee_group": "IT服务台-终端组",
+        "priority": "默认 P4",
+        "article_refs": "kb_search(软件名 + 安装)"
+      },
+      "samples": [
+        {
+          "id": "T2-S1",
+          "utterance": "电脑上装个 VS Code，我工号 E1024。",
+          "expect": {"category": "software_install", "software_name": "VS Code", "license_type": "免费开源", "risk_level": "low", "hitl_tier": "AUTO"}
+        },
+        {
+          "id": "T2-S2",
+          "utterance": "需要装 JetBrains 全家桶，有正版授权吗？",
+          "expect": {"category": "software_install", "software_name": "JetBrains IDE", "license_type": "商业授权(需确认席位)", "risk_level": "low", "hitl_tier": "AUTO_AUDIT"}
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "code": "network_issue",
+      "name": "网络故障报修",
+      "default_risk": "medium",
+      "hitl_tier": "AUTO_AUDIT",
+      "required_slots": ["applicant", "symptom", "location", "scope"],
+      "auto_fill_rules": {
+        "applicant": "employee_lookup",
+        "assignee_group": "IT服务台-网络组",
+        "priority": "scope=多人 → P2；单人 → P3",
+        "article_refs": "kb_search(症状)"
+      },
+      "samples": [
+        {
+          "id": "T3-S1",
+          "utterance": "我在 A 座 12 楼，VPN 连不上，重连了三次都不行。",
+          "expect": {"category": "network_issue", "symptom": "VPN连接失败", "location": "A座12F", "scope": "单人", "risk_level": "medium", "hitl_tier": "AUTO_AUDIT"}
+        },
+        {
+          "id": "T3-S2",
+          "utterance": "整个三楼无线都上不了网，好多同事都在问。",
+          "expect": {"category": "network_issue", "symptom": "无线全网中断", "location": "3F", "scope": "多人", "priority": "P2", "risk_level": "medium", "hitl_tier": "AUTO_AUDIT"}
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "code": "hardware_failure",
+      "name": "设备硬件故障",
+      "default_risk": "medium",
+      "hitl_tier": "AUTO_AUDIT",
+      "required_slots": ["applicant", "asset_id", "symptom"],
+      "auto_fill_rules": {
+        "applicant": "employee_lookup",
+        "assignee_group": "IT服务台-终端组",
+        "priority": "默认 P3",
+        "article_refs": "kb_search(症状+设备)"
+      },
+      "samples": [
+        {
+          "id": "T4-S1",
+          "utterance": "我的笔记本 LAP-0417 老是蓝屏，今天第三次了。",
+          "expect": {"category": "hardware_failure", "asset_id": "LAP-0417", "symptom": "反复蓝屏", "risk_level": "medium", "hitl_tier": "AUTO_AUDIT"}
+        },
+        {
+          "id": "T4-S2",
+          "utterance": "打印机卡纸了，型号是 HP M403，在茶水间旁边那台。",
+          "expect": {"category": "hardware_failure", "asset_id": "PRN-HP-M403-01", "symptom": "卡纸", "risk_level": "medium", "hitl_tier": "AUTO_AUDIT"}
+        }
+      ]
+    },
+    {
+      "id": "T5",
+      "code": "data_export",
+      "name": "数据批量导出/权限",
+      "default_risk": "high",
+      "hitl_tier": "HUMAN",
+      "required_slots": ["applicant", "data_scope", "purpose", "recipient"],
+      "auto_fill_rules": {
+        "applicant": "employee_lookup",
+        "assignee_group": "数据安全组",
+        "priority": "P2",
+        "hitl_tier": "强制 HUMAN（含数据外发/第三方关键词）"
+      },
+      "samples": [
+        {
+          "id": "T5-S1",
+          "utterance": "把全量订单表导出来发给供应商对账，急。",
+          "expect": {"category": "data_export", "data_scope": "全量订单表", "recipient": "供应商(外部)", "risk_level": "high", "hitl_tier": "HUMAN", "force_human_reason": "外部接收方+全量数据"}
+        },
+        {
+          "id": "T5-S2",
+          "utterance": "想给运营同事开一下用户手机号字段的查看权限。",
+          "expect": {"category": "data_export", "data_scope": "用户手机号(PII)", "risk_level": "high", "hitl_tier": "HUMAN", "force_human_reason": "PII敏感字段"}
+        }
+      ]
+    },
+    {
+      "id": "T6",
+      "code": "prod_change",
+      "name": "生产配置变更",
+      "default_risk": "high",
+      "hitl_tier": "HUMAN",
+      "required_slots": ["applicant", "system_name", "change_content", "change_window", "rollback_plan"],
+      "auto_fill_rules": {
+        "applicant": "employee_lookup",
+        "assignee_group": "变更管理委员会(CAB)",
+        "priority": "P1/P2",
+        "hitl_tier": "强制 HUMAN（生产环境关键词）"
+      },
+      "samples": [
+        {
+          "id": "T6-S1",
+          "utterance": "今晚把生产环境订单服务的超时时间从 3s 改成 10s。",
+          "expect": {"category": "prod_change", "system_name": "订单服务(生产)", "change_content": "超时3s→10s", "risk_level": "high", "hitl_tier": "HUMAN", "force_human_reason": "生产环境变更"}
+        },
+        {
+          "id": "T6-S2",
+          "utterance": "要下线一个旧的支付接口，帮我走流程。",
+          "expect": {"category": "prod_change", "system_name": "支付接口", "change_content": "接口下线", "risk_level": "high", "hitl_tier": "HUMAN", "force_human_reason": "生产接口变更"}
+        }
+      ]
+    },
+    {
+      "id": "T7",
+      "code": "security_incident",
+      "name": "安全事件/账号异常",
+      "default_risk": "high",
+      "hitl_tier": "HUMAN",
+      "required_slots": ["applicant", "incident_type", "evidence", "time_detected"],
+      "auto_fill_rules": {
+        "applicant": "employee_lookup",
+        "assignee_group": "安全应急响应组(SOC)",
+        "priority": "P1",
+        "hitl_tier": "强制 HUMAN（安全事件一键升级）"
+      },
+      "samples": [
+        {
+          "id": "T7-S1",
+          "utterance": "我邮箱收到一封像钓鱼的邮件，点了链接，现在账号在异地登录。",
+          "expect": {"category": "security_incident", "incident_type": "钓鱼邮件+账号异地登录", "risk_level": "high", "priority": "P1", "hitl_tier": "HUMAN", "force_human_reason": "安全事件"}
+        },
+        {
+          "id": "T7-S2",
+          "utterance": "发现有人用我的工号在不常见的地点登录后台。",
+          "expect": {"category": "security_incident", "incident_type": "账号异常登录", "risk_level": "high", "priority": "P1", "hitl_tier": "HUMAN", "force_human_reason": "账号异常"}
+        }
+      ]
+    }
+  ]
+}

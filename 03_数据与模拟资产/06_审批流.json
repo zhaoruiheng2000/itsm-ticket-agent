@@ -1,0 +1,46 @@
+{
+  "meta": {"version": "1.0", "generated": "2026-12-22", "note": "三套审批模板。审批结果为模拟返回，可注入 approved/rejected 验证 B6。"},
+  "flows": [
+    {
+      "id": "AP-LOW",
+      "name": "低风险自动审批（事后抽检）",
+      "applies_to": ["access_grant", "software_install"],
+      "mode": "AUTO_APPROVE_WITH_SAMPLING",
+      "steps": [
+        {"step": 1, "node": "策略校验", "executor": "AI", "result": "auto_pass"},
+        {"step": 2, "node": "建单执行", "executor": "AI", "result": "auto_pass"},
+        {"step": 3, "node": "事后抽检", "executor": "HUMAN", "sampling_rate": 0.1, "result": "pending"}
+      ],
+      "sla_min": 240
+    },
+    {
+      "id": "AP-MID",
+      "name": "中风险轻量确认审批",
+      "applies_to": ["network_issue", "hardware_failure"],
+      "mode": "AUTO_AUDIT",
+      "steps": [
+        {"step": 1, "node": "AI 填充草稿", "executor": "AI", "result": "auto_pass"},
+        {"step": 2, "node": "人工确认", "executor": "HUMAN", "approver_role": "IT服务台组长", "result": "pending"},
+        {"step": 3, "node": "执行", "executor": "AI", "result": "after_approval"}
+      ],
+      "sla_min": 480
+    },
+    {
+      "id": "AP-HIGH",
+      "name": "高风险强制人工审批",
+      "applies_to": ["data_export", "prod_change", "security_incident"],
+      "mode": "HUMAN_DECISION",
+      "steps": [
+        {"step": 1, "node": "AI 归集信息+建议", "executor": "AI", "result": "suggest_only"},
+        {"step": 2, "node": "专业审批人决策", "executor": "HUMAN", "approver_role": "见员工表 approvers", "result": "pending"},
+        {"step": 3, "node": "执行或驳回", "executor": "HUMAN", "result": "after_approval"}
+      ],
+      "sla_min": 240,
+      "audit_required": true
+    }
+  ],
+  "simulated_decisions": {
+    "approved_sample": {"ticket": "T5-S1", "decision": "approved", "by": "E1128", "comment": "供应商对账用途可接受，但需脱敏后导出"},
+    "rejected_sample": {"ticket": "T6-S1", "decision": "rejected", "by": "E1008", "comment": "缺少回滚方案，请在变更窗口内补充后重提"}
+  }
+}
